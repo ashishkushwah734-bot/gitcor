@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GitMastery | The Future of Code</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Syncopate:wght@400;700&family=Inter:wght@300;500;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="blob-c">
+        <div class="blob one"></div>
+        <div class="blob two"></div>
+    </div>
+
+    <nav>
+        <div class="logo">GIT<span>CORE</span></div>
+        <ul>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="setup.html">Setup</a></li>
+            <li><a href="learn.html">Workflow</a></li>
+            <li><a href="commands.html">Commands</a></li>
+            <li><a href="collab.html">Collab</a></li>
+            <li><a href="sandbox.html">Sandbox</a></li>
+            <li><a href="team.html">Team</a></li>
+            <li><a href="quiz.html">Quiz</a></li>
+            
+            <li><button class="theme-btn" onclick="toggleTheme()">[Hack Mode]</button></li>
+        </ul>
+    </nav>
+
+    <script>
+        function toggleTheme() {
+            const body = document.body;
+            if (body.getAttribute('data-theme') === 'hacker') {
+                body.removeAttribute('data-theme');
+            } else {
+                body.setAttribute('data-theme', 'hacker');
+            }
+        }
+    </script>
+
+    <main class="hero">
+        <section class="glass-card">
+            <h1>Stop Losing <br><span class="gradient-text">Your Progress.</span></h1>
+            <p>Imagine a time machine for your code. GitHub lets you save, share, and collaborate on projects without the fear of breaking things forever.</p>
+            <a href="learn.html" class="cta-btn">Start Your Journey</a>
+        </section>
+    </main>
+</body>
+</html>

@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Command Deck | GitMastery</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Syncopate:wght@400;700&family=Inter:wght@300;500;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="blob-c">
+        <div class="blob one"></div>
+        <div class="blob two"></div>
+    </div>
+
+    <nav>
+        <div class="logo">GIT<span>CORE</span></div>
+        <ul>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="setup.html">Setup</a></li>
+            <li><a href="learn.html">Workflow</a></li>
+            <li><a href="commands.html" class="active">Commands</a></li>
+            <li><a href="collab.html">Collab</a></li>
+            <li><a href="quiz.html">Quiz</a></li>
+        </ul>
+    </nav>
+
+    <main class="container">
+        <h1 class="section-title">The <span class="gradient-text">Command</span> Deck</h1>
+        <p style="text-align: center; margin-bottom: 3rem; color: #ccc;">
+            You don't need a mouse to control Git. Type these commands into your terminal to cast spells on your codebase. Here is the exact sequence you need from start to finish.
+        </p>
+
+        <div style="text-align: center; margin-bottom: 3rem;">
+            
+        </div>
+
+        <div class="terminal-window">
+            <div class="terminal-header">
+                <span class="dot red"></span><span class="dot yellow"></span><span class="dot green"></span>
+                <span class="t-title">bash — 80x24</span>
+            </div>
+            <div class="terminal-body">
+                
+                <div class="command-line">
+                    <p class="explanation">// Step 1: Initialize a brand new repository for the CORE campus routing engine.</p>
+                    <span class="prompt">ashish@mits:~$</span> <span class="cmd">git init</span>
+                </div>
+
+                <div class="command-line" style="margin-top: 1.5rem;">
+                    <p class="explanation">// Step 2: You just coded some new features. Check what files have been changed.</p>
+                    <span class="prompt">ashish@mits:~$</span> <span class="cmd">git status</span>
+                </div>
+
+                <div class="command-line" style="margin-top: 1.5rem;">
+                    <p class="explanation">// Step 3: Tell Git to track ALL the modified files (moves them to the Staging Area).</p>
+                    <span class="prompt">ashish@mits:~$</span> <span class="cmd">git add .</span>
+                </div>
+
+                <div class="command-line" style="margin-top: 1.5rem;">
+                    <p class="explanation">// Step 4: Officially save this snapshot with a clear message.</p>
+                    <span class="prompt">ashish@mits:~$</span> <span class="cmd">git commit -m "Added 360-degree virtual tour feature to CORE"</span>
+                </div>
+
+                <div class="command-line" style="margin-top: 1.5rem;">
+                    <p class="explanation">// Step 5: Blast your local saved code up to the GitHub cloud server.</p>
+                    <span class="prompt">ashish@mits:~$</span> <span class="cmd">git push origin main</span>
+                </div>
+
+                <div class="command-line" style="margin-top: 3rem; border-top: 1px dashed rgba(255,255,255,0.2); padding-top: 1.5rem;">
+                    <p class="explanation" style="color: var(--accent);">// EXTRA: Need to see your past saves? View the timeline of all commits.</p>
+                    <span class="prompt">ashish@mits:~$</span> <span class="cmd">git log</span>
+                </div>
+
+            </div>
+        </div>
+    </main>
+</body>
+</html>

@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Knowledge Check | GitMastery</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="blob-c">
+        <div class="blob one"></div>
+        <div class="blob two"></div>
+    </div>
+
+    <nav>
+        <div class="logo">GIT<span>CORE</span></div>
+        <ul>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="setup.html">Setup</a></li>
+            <li><a href="learn.html">Workflow</a></li>
+            <li><a href="commands.html">Commands</a></li>
+            <li><a href="collab.html">Collab</a></li>
+            <li><a href="quiz.html" class="active">Quiz</a></li>
+        </ul>
+    </nav>
+
+    <main class="hero">
+        <section class="glass-card" id="quiz-container" style="min-width: 600px;">
+            <div id="quiz-header" style="display: flex; justify-content: space-between; margin-bottom: 1.5rem; opacity: 0.7;">
+                <h2>Test Your <span class="gradient-text">Skills</span></h2>
+                <h2 style="font-family: 'Syncopate', sans-serif;">Q <span id="q-num">1</span>/5</h2>
+            </div>
+            
+            <div id="question-box">
+                <h3 id="question-text" style="font-size: 1.5rem; margin-bottom: 1rem;">Loading...</h3>
+                <div class="options" id="options-container">
+                    </div>
+            </div>
+
+            <div id="result-box" style="display: none; text-align: center;">
+                <h3 id="result-text" class="gradient-text" style="font-size: 2.5rem; margin-bottom: 1rem;"></h3>
+                <p id="score-text" style="font-size: 1.2rem; margin-bottom: 2rem;"></p>
+                <button class="cta-btn" onclick="startQuiz()">Initialize Retry Sequence</button>
+            </div>
+        </section>
+    </main>
+
+    <script>
+        // The Master Database of Questions
+        // You can keep adding objects here until you hit 100!
+        const allQuizData = [
+            { question: "Which command blasts your local commits up to the GitHub cloud?", options: ["git pull", "git push", "git commit", "git init"], correct: 1 },
+            { question: "What does 'git init' actually do?", options: ["Deletes a repository", "Downloads a repo", "Creates a brand new local repository", "Checks code for errors"], correct: 2 },
+            
+            { question: "If you want to copy an existing open-source project to your own account to experiment on, you should:", options: ["Fork it", "Spoon it", "Clone it", "Branch it"], correct: 0 },
+            { question: "Which command acts like an X-ray, showing you exactly which files are modified but not yet committed?", options: ["git show", "git log", "git status", "git check"], correct: 2 },
+           
+            { question: "What command downloads a repository from GitHub to your local machine?", options: ["git download", "git fetch", "git clone", "git pull"], correct: 2 },
+            { question: "How do you check the history of all your past commits?", options: ["git history", "git log", "git past", "git timeline"], correct: 1 },
+            { question: "You want to create an isolated environment to test a new MERN stack feature without breaking the main code. You should create a new:", options: ["Repository", "Commit", "Branch", "Fork"], correct: 2 },
+            { question: "How do you switch to an existing branch named 'development'?", options: ["git switch development", "git go development", "git move development", "git branch development"], correct: 0 },
+            { question: "What is the command to stage ALL modified files at once?", options: ["git stage all", "git add .", "git commit all", "git push *"], correct: 1 },
+            { question: "Which of these is NOT a valid Git state?", options: ["Modified", "Staged", "Committed", "Uploaded"], correct: 3 },
+            
+            { question: "What file do you create to tell Git to ignore certain files (like node_modules)?", options: [".gitignore", ".gitblock", "ignore.txt", ".noshare"], correct: 0 },
+            { question: "What is the default name of the primary branch in a new Git repository?", options: ["master", "main", "primary", "Both A and B can be true"], correct: 3 },
+            { question: "You want to combine the 'feature' branch into your 'main' branch. What command do you use?", options: ["git combine", "git join", "git merge", "git attach"], correct: 2 },
+            { question: "What does 'git pull' actually do behind the scenes?", options: ["git fetch + git merge", "git fetch + git commit", "git clone + git push", "git download + git extract"], correct: 0 },
+            { question: "What is a 'Merge Conflict'?", options: ["When GitHub goes offline", "When two people edit the exact same line of code differently", "When your repo is too large", "When you forget your password"], correct: 1 },
+            { question: "How do you temporarily shelf your changes without committing them?", options: ["git shelf", "git pause", "git stash", "git hold"], correct: 2 },
+            { question: "What command removes a file from the staging area but keeps your modifications intact?", options: ["git rm", "git reset", "git unstage", "git drop"], correct: 1 },
+            { question: "How do you rename your current branch?", options: ["git branch -r", "git branch -m", "git rename", "git config branch"], correct: 1 },
+            { question: "What command is used to upload a new branch to a remote repository for the first time?", options: ["git push origin branch-name", "git push -u origin branch-name", "git upload branch-name", "git push new branch-name"], correct: 1 },
+            { question: "What is a 'detached HEAD' state?", options: ["Your code is permanently deleted", "You checked out a specific commit instead of a branch", "The remote server rejected your push", "Git crashed"], correct: 1 },
+            { question: "How do you view the exact differences between your working directory and the staging area?", options: ["git status", "git compare", "git diff", "git changes"], correct: 2 },
+            { question: "If you want to amend your very last commit message, which flag do you use?", options: ["git commit --amend", "git commit -m -update", "git commit --change", "git commit --edit"], correct: 0 },
+            { question: "What is 'origin' in Git terminology?", options: ["The first commit ever made", "The default name for a remote repository", "The creator of the repo", "The master branch"], correct: 1 },
+            { question: "Which feature on GitHub acts like a public to-do list for tracking bugs and feature requests?", options: ["Actions", "Projects", "Issues", "Wiki"], correct: 2 },
+            { question: "What is GitHub Actions used for?", options: ["Social networking", "Automating workflows (CI/CD)", "Hosting databases", "Designing UIs"], correct: 1 },
+            { question: "How do you safely store API keys in a GitHub repository without exposing them?", options: ["Put them in .gitignore", "Use GitHub Secrets", "Encrypt them in a text file", "You can't"], correct: 1 },
+            { question: "Which command shows who changed which line in a file and when?", options: ["git blame", "git who", "git track", "git trace"], correct: 0 }
+        ];
+
+        let currentSessionQuestions = [];
+        let currentQuestionIndex = 0;
+        let score = 0;
+
+        const questionText = document.getElementById("question-text");
+        const optionsContainer = document.getElementById("options-container");
+        const questionNum = document.getElementById("q-num");
+        const questionBox = document.getElementById("question-box");
+        const resultBox = document.getElementById("result-box");
+        const resultText = document.getElementById("result-text");
+        const scoreText = document.getElementById("score-text");
+        const quizHeader = document.getElementById("quiz-header");
+
+        // The Fisher-Yates Shuffle Algorithm (Randomizes the array)
+        function shuffleArray(array) {
+            let currentIndex = array.length, randomIndex;
+            while (currentIndex !== 0) {
+                randomIndex = Math.floor(Math.random() * currentIndex);
+                currentIndex--;
+                [array[currentIndex], array[randomIndex]] = [array[randomIndex], array[currentIndex]];
+            }
+            return array;
+        }
+
+        function startQuiz() {
+            // Randomize the master database
+            const shuffledDatabase = shuffleArray([...allQuizData]);
+            
+            // Slice the first 10 questions for this session
+            currentSessionQuestions = shuffledDatabase.slice(0, 10);
+            
+            currentQuestionIndex = 0;
+            score = 0;
+            
+            resultBox.style.display = "none";
+            questionBox.style.display = "block";
+            quizHeader.style.display = "flex";
+            
+            loadQuestion();
+        }
+
+        function loadQuestion() {
+            optionsContainer.innerHTML = "";
+            
+            // Load from the current randomized 10-question session
+            const currentQ = currentSessionQuestions[currentQuestionIndex];
+            questionText.innerText = currentQ.question;
+            
+            // Update the UI counter (e.g., 1/10)
+            questionNum.innerText = (currentQuestionIndex + 1) + "/" + currentSessionQuestions.length;
+
+            currentQ.options.forEach((option, index) => {
+                const button = document.createElement("button");
+                button.innerText = option;
+                button.classList.add("quiz-btn");
+                button.onclick = () => selectAnswer(index);
+                optionsContainer.appendChild(button);
+            });
+        }
+
+        function selectAnswer(selectedIndex) {
+            const correctIndex = currentSessionQuestions[currentQuestionIndex].correct;
+            if (selectedIndex === correctIndex) score++;
+
+            currentQuestionIndex++;
+
+            if (currentQuestionIndex < currentSessionQuestions.length) {
+                loadQuestion();
+            } else {
+                showResults();
+            }
+        }
+
+        function showResults() {
+            questionBox.style.display = "none";
+            quizHeader.style.display = "none";
+            resultBox.style.display = "block";
+
+            const total = currentSessionQuestions.length;
+
+            if (score === total) {
+                resultText.innerText = "Flawless Execution!";
+                resultText.style.background = "linear-gradient(90deg, #27c93f, #00f2ff)";
+            } else if (score >= total * 0.7) {
+                resultText.innerText = "System Operational.";
+                resultText.style.background = "linear-gradient(90deg, #ffbd2e, #00f2ff)";
+            } else {
+                resultText.innerText = "Fatal Error.";
+                resultText.style.background = "linear-gradient(90deg, #ff5f56, #ffbd2e)";
+            }
+            
+            resultText.style.webkitBackgroundClip = "text";
+            scoreText.innerText = `You secured ${score} out of ${total} data points.`;
+        }
+
+        // Boot up the quiz on load
+        startQuiz();
+    </script>
+
+</body>
+</html>

@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Setup & Install | GitMastery</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <nav>
+        <div class="logo">GIT<span>CORE</span></div>
+        <ul>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="setup.html" class="active">Setup</a></li>
+            <li><a href="learn.html">Workflow</a></li>
+            <li><a href="commands.html">Commands</a></li>
+            <li><a href="collab.html">Collab</a></li>
+            <li><a href="quiz.html">Quiz</a></li>
+        </ul>
+    </nav>
+
+    <main class="container">
+        <h1 class="section-title">The <span class="gradient-text">Initialization</span> Phase</h1>
+        <p style="text-align: center; margin-bottom: 2rem;">You need to introduce yourself to Git before it will track your code.</p>
+
+        <div class="grid">
+            <div class="step-card">
+                <div class="number">01</div>
+                <h3>Download Git</h3>
+                <p>Install the core engine. Go to <strong>git-scm.com</strong> and download the version for your operating system (Windows, Mac, or Linux).</p>
+                [Image of git download webpage showing OS options]
+            </div>
+
+            <div class="step-card" style="grid-column: span 2;">
+                <div class="number">02</div>
+                <h3>Configure Your Identity</h3>
+                <p>Open your terminal and tell Git who you are. This name and email will be attached to every piece of code you save.</p>
+                
+                <div class="terminal-window" style="margin-top: 1rem;">
+                    <div class="terminal-header">
+                        <span class="dot red"></span><span class="dot yellow"></span><span class="dot green"></span>
+                    </div>
+                    <div class="terminal-body" style="padding: 1.5rem;">
+                        <div class="command-line">
+                            <span class="prompt">ashish@mits:~$</span> <span class="cmd">git config --global user.name "Ashish Kushwah"</span>
+                        </div>
+                        <div class="command-line">
+                            <span class="prompt">ashish@mits:~$</span> <span class="cmd">git config --global user.email "as25cd1as31@mitsgwl.ac.in"</span>
+                        </div>
+                         <div class="command-line">
+                            <span class="prompt">ashish@mits:~$</span> <span class="cmd">git config --global user.github "ashishkushwah734-bot"</span>
+                            <p class="explanation">// Now Git knows exactly who is making the changes.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+</body>
+</html>

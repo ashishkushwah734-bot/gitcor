@@ -1,0 +1,408 @@
+:root {
+    --bg: #0a0a0c;
+    --accent: #00f2ff;
+    --purple: #7000ff;
+    --glass: rgba(255, 255, 255, 0.03);
+    --border: rgba(255, 255, 255, 0.1);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Inter', sans-serif;
+}
+
+body {
+    background-color: var(--bg);
+    color: white;
+    overflow-x: hidden;
+    min-height: 100vh;
+}
+
+/* Animated Background Blobs */
+.blob-c {
+    position: fixed;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    z-index: -1;
+    filter: blur(80px);
+}
+
+.blob {
+    position: absolute;
+    width: 500px;
+    height: 500px;
+    border-radius: 50%;
+    opacity: 0.4;
+}
+
+.one {
+    background: var(--accent);
+    top: -100px; right: -100px;
+    animation: move 20s infinite alternate;
+}
+
+.two {
+    background: var(--purple);
+    bottom: -100px; left: -100px;
+    animation: move 25s infinite alternate-reverse;
+}
+
+@keyframes move {
+    from { transform: translate(0, 0); }
+    to { transform: translate(100px, 200px); }
+}
+
+/* Navigation */
+nav {
+    display: flex;
+    justify-content: space-between;
+    padding: 2rem 10%;
+    align-items: center;
+}
+
+.logo {
+    font-family: 'Syncopate', sans-serif;
+    font-weight: 700;
+    font-size: 1.5rem;
+    letter-spacing: 5px;
+}
+
+.logo span { color: var(--accent); }
+
+nav ul { display: flex; list-style: none; }
+nav ul li { margin-left: 2rem; }
+nav ul li a {
+    text-decoration: none;
+    color: rgba(255,255,255,0.6);
+    transition: 0.3s;
+    font-weight: 500;
+}
+
+nav ul li a.active, nav ul li a:hover { color: var(--accent); }
+
+/* Glassmorphism Hero */
+.hero {
+    height: 80vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0 10%;
+}
+
+.glass-card {
+    background: var(--glass);
+    backdrop-filter: blur(15px);
+    border: 1px solid var(--border);
+    padding: 4rem;
+    border-radius: 40px;
+    max-width: 800px;
+    text-align: center;
+    box-shadow: 0 25px 50px rgba(0,0,0,0.5);
+}
+
+h1 {
+    font-family: 'Syncopate', sans-serif;
+    font-size: 4rem;
+    line-height: 1.1;
+    margin-bottom: 2rem;
+}
+
+.gradient-text {
+    background: linear-gradient(90deg, var(--accent), var(--purple));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.cta-btn {
+    display: inline-block;
+    margin-top: 2rem;
+    padding: 1rem 2.5rem;
+    background: white;
+    color: black;
+    text-decoration: none;
+    border-radius: 50px;
+    font-weight: 700;
+    transition: 0.4s;
+}
+
+.cta-btn:hover {
+    transform: scale(1.05);
+    box-shadow: 0 0 30px var(--accent);
+}
+
+/* Learning Grid */
+.container { padding: 5rem 10%; }
+.grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 2rem;
+    margin-top: 3rem;
+}
+
+.step-card {
+    background: var(--glass);
+    padding: 3rem;
+    border-radius: 30px;
+    border: 1px solid var(--border);
+    transition: 0.4s;
+}
+
+.step-card:hover {
+    background: rgba(255,255,255,0.08);
+    transform: translateY(-10px);
+}
+
+.number {
+    font-size: 3rem;
+    font-weight: 800;
+    color: var(--accent);
+    margin-bottom: 1rem;
+    opacity: 0.5;
+}
+/* Quiz Styling */
+.options {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    margin-top: 2rem;
+}
+
+.quiz-btn {
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid var(--border);
+    color: white;
+    padding: 1rem;
+    border-radius: 15px;
+    font-size: 1.1rem;
+    cursor: pointer;
+    transition: 0.3s;
+    font-family: 'Inter', sans-serif;
+}
+
+.quiz-btn:hover {
+    background: rgba(255, 255, 255, 0.15);
+    border-color: var(--accent);
+    transform: translateX(10px);
+    box-shadow: -5px 0 15px rgba(0, 242, 255, 0.2);
+}
+/* =========================================
+   HACKER MODE (THEME OVERRIDE)
+   ========================================= */
+[data-theme="hacker"] {
+    --bg: #050505;
+    --accent: #00ff00;
+    --purple: #00ff00;
+    --glass: rgba(0, 255, 0, 0.05);
+    --border: #00ff00;
+}
+
+[data-theme="hacker"] * {
+    font-family: 'Courier New', Courier, monospace !important;
+    text-shadow: 0 0 5px rgba(0, 255, 0, 0.5);
+}
+
+[data-theme="hacker"] .blob {
+    display: none; /* Turn off glowing blobs for retro feel */
+}
+
+[data-theme="hacker"] .glass-card, 
+[data-theme="hacker"] .step-card {
+    border-radius: 0; /* Blocky retro borders */
+    background: #000;
+}
+
+/* Theme Toggle Button */
+.theme-btn {
+    background: transparent;
+    border: 1px solid var(--accent);
+    color: var(--accent);
+    padding: 0.5rem 1rem;
+    border-radius: 5px;
+    cursor: pointer;
+    font-weight: bold;
+    transition: 0.3s;
+    margin-left: 1rem;
+}
+
+.theme-btn:hover {
+    background: var(--accent);
+    color: var(--bg);
+}
+
+/* =========================================
+   MEET THE MAINTAINERS (TEAM CARDS)
+   ========================================= */
+.team-grid {
+    display: flex;
+    justify-content: center;
+    gap: 3rem;
+    flex-wrap: wrap;
+    margin-top: 3rem;
+}
+
+.team-card {
+    background: var(--glass);
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    padding: 2rem;
+    width: 300px;
+    text-align: center;
+    backdrop-filter: blur(10px);
+    transition: 0.4s;
+}
+
+.team-card:hover {
+    transform: translateY(-10px);
+    border-color: var(--accent);
+    box-shadow: 0 10px 30px rgba(0, 242, 255, 0.2);
+}
+
+.avatar {
+    width: 100px;
+    height: 100px;
+    border-radius: 50%;
+    background: linear-gradient(45deg, var(--accent), var(--purple));
+    margin: 0 auto 1.5rem auto;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 2.5rem;
+    font-weight: bold;
+    color: #fff;
+}
+
+/* =========================================
+   INTERACTIVE SANDBOX
+   ========================================= */
+.sandbox-area {
+    background: rgba(0,0,0,0.5);
+    border: 1px solid var(--border);
+    border-radius: 15px;
+    height: 300px;
+    margin-top: 2rem;
+    position: relative;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    padding: 2rem;
+}
+
+.commit-node {
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    background: var(--accent);
+    position: relative;
+    margin-right: 40px;
+    box-shadow: 0 0 10px var(--accent);
+    animation: popIn 0.3s ease-out forwards;
+}
+
+.commit-node::after {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 20px;
+    width: 40px;
+    height: 2px;
+    background: var(--accent);
+    transform: translateY(-50%);
+}
+
+.commit-node:last-child::after {
+    display: none; /* Hide line after the last commit */
+}
+
+.branch-node {
+    background: var(--purple);
+    box-shadow: 0 0 10px var(--purple);
+    transform: translateY(50px); /* Move branch down */
+}
+
+@keyframes popIn {
+    0% { transform: scale(0); opacity: 0; }
+    100% { transform: scale(1); opacity: 1; }
+}
+/* =========================================
+   INTERACTIVE SANDBOX STYLING
+   ========================================= */
+.sandbox-area {
+    background: rgba(0, 0, 0, 0.6);
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    height: 350px;
+    margin-top: 1rem;
+    position: relative;
+    overflow-x: auto;
+    overflow-y: hidden;
+    display: flex;
+    align-items: center;
+    padding: 2rem 4rem;
+    gap: 50px; /* Space between each commit */
+    box-shadow: inset 0 0 50px rgba(0,0,0,0.8);
+}
+
+/* Custom Scrollbar for Sandbox */
+.sandbox-area::-webkit-scrollbar {
+    height: 8px;
+}
+.sandbox-area::-webkit-scrollbar-thumb {
+    background: var(--accent);
+    border-radius: 10px;
+}
+
+/* Base Node Styling */
+.commit-node {
+    min-width: 25px;
+    height: 25px;
+    border-radius: 50%;
+    position: relative;
+    animation: popIn 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+    z-index: 2;
+}
+
+/* Main Branch Nodes (Blue) */
+.main-node {
+    background: var(--accent);
+    box-shadow: 0 0 15px var(--accent);
+}
+
+/* The Connecting Line (Looking backwards to the previous node) */
+.commit-node::before {
+    content: '';
+    position: absolute;
+    top: 50%;
+    right: 25px; /* Connects from the left edge of current node to right edge of previous */
+    width: 50px;
+    height: 3px;
+    transform: translateY(-50%);
+    z-index: -1;
+}
+
+.main-node::before { background: var(--accent); }
+
+/* Hide the line on the very first node so it doesn't stick out backward */
+.commit-node:first-child::before { display: none; }
+
+/* Feature Branch Nodes (Purple) */
+.branch-node {
+    background: var(--purple);
+    box-shadow: 0 0 15px var(--purple);
+    transform: translateY(60px); /* Drops the node down below the main line */
+}
+
+.branch-node::before { background: var(--purple); }
+
+/* The tricky part: Diagonal line for the VERY FIRST branch node */
+.branch-node.first-branch::before {
+    width: 78px; /* Math: slightly longer to cover the diagonal distance */
+    transform: translateY(-50%) rotate(-38deg);
+    transform-origin: right center; /* Pivots the line from the current node upwards to the main line */
+}
+
+@keyframes popIn {
+    0% { transform: scale(0); opacity: 0; }
+    100% { transform: scale(1); opacity: 1; }
+}
